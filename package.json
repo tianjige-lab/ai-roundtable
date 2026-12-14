@@ -1,0 +1,10 @@
+{
+  "name": "ai-roundtable",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dependency-free, chair-led AI roundtable records and bounded discussion rounds",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" },
+  "license": "MIT"
+}
