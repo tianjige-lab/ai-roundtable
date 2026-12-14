@@ -7,7 +7,7 @@ import { workspace, run, ok } from '../test-support/helpers.mjs';
 const line = (name, extra = {}) => JSON.stringify({ type: 'tool_started', tool_name: name, ...extra });
 test('structured JSONL accepts whitespace, BOM and known web event names', t => {
   const root = workspace(t), file = path.join(root, 'events.jsonl');
-  fs.writeFileSync(file, '﻿' + WEB_TOOLS.map(name => line(name, ['use_tool', 'search_tool'].includes(name) ? { input: { name: 'web_search' } } : {}).replace(/:/g, ': ')).join('\r\n'));
+  fs.writeFileSync(file, '\uFEFF' + WEB_TOOLS.map(name => line(name, ['use_tool', 'search_tool'].includes(name) ? { input: { name: 'web_search' } } : {}).replace(/:/g, ': ')).join('\r\n'));
   assert.equal(auditEvents(file).verdict, 'PASS'); assert.equal(auditEvents(file).starts, WEB_TOOLS.length);
   assert.equal(JSON.parse(ok(run('audit-grok.mjs', ['--events', file]))).verdict, 'PASS');
 });
@@ -79,7 +79,7 @@ test('session lookup refuses missing, unsafe or ambiguous IDs', t => {
 });
 test('accepted report bound to session, failed audit creates no report, no overwrite', t => {
   const root = workspace(t), raw = path.join(root, 'raw.json'), out = path.join(root, 'report.txt'), log = path.join(root, 'project', 'sample-session', 'events.jsonl'); fs.mkdirSync(path.dirname(log), { recursive: true });
-  fs.writeFileSync(raw, '﻿' + JSON.stringify({ text: 'Evidence with sources', sessionId: 'sample-session' })); fs.writeFileSync(log, line('run_terminal_command'));
+  fs.writeFileSync(raw, '\uFEFF' + JSON.stringify({ text: 'Evidence with sources', sessionId: 'sample-session' })); fs.writeFileSync(log, line('run_terminal_command'));
   const args = ['--raw', raw, '--out', out, '--sessions-root', root]; assert.equal(run('grok-report.mjs', args).status, 1); assert.equal(fs.existsSync(out), false);
   fs.writeFileSync(log, line('web_search')); ok(run('grok-report.mjs', args)); assert.match(fs.readFileSync(out, 'utf8'), /Evidence/); assert.equal(run('grok-report.mjs', args).status, 1);
 });
