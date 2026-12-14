@@ -1,0 +1,8 @@
+/rooms/
+/ext/
+/scratch/
+node_modules/
+*.log
+.env
+.env.*
+!.env.example
