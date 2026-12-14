@@ -1,0 +1,9 @@
+{
+  "topic": "社區圖書館是否應延長平日開放時間？",
+  "rounds": 3,
+  "chair": "Chair",
+  "members": ["Researcher", "Skeptic", "Engineer"],
+  "maxChars": 800,
+  "maxPosts": 2,
+  "slug": "library"
+}
